@@ -1,5 +1,5 @@
 
-let taskList=JSON.parse(localStorage.getItem('storedTasks2'));
+let taskList=JSON.parse(localStorage.getItem('storedTasks2')) || [];
 
 let inputTask = document.querySelector('#input-task');
 let inputDate = document.querySelector('#input-date');
@@ -31,5 +31,6 @@ function displayTask(){
     let stri = JSON.stringify(taskList);
     localStorage.setItem('storedTasks2',stri);
     console.log(stri);
+
 
 }
