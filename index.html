@@ -4,18 +4,112 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
-    <link rel="stylesheet" href="./todo.css">
+    <!-- <link rel="stylesheet" href="./todo.css"> -->
+    <style>
+        *{
+            padding: 0;
+            margin: 0;
+            /* text-align: center; */
+        }
+            #main-heading{
+                text-align: center;
+            }
+            .grid-container{
+                display: grid;
+                /* grid-template-columns:4vw 3vw 2vw ; */
+                grid-template-columns:32vw 24vw 16vw ;
+                /* grid-template-columns:200px 150px 100px ; */
+                column-gap: 10px;
+                row-gap: 10px;
+                margin-top: 10px;
+                align-items:center ;
+                justify-content: center;
+            }
+            #input-task,#input-date{
+                font-size: 20px;
+                padding: 10px 2px;
+                color: rgb(252, 59, 0);
+            }
+
+            .delete-tasks{
+                background-color: crimson;
+                color: white;
+                border: none;
+                border-radius: 10px;
+                padding:15px 2px ;
+                cursor: pointer;
+            }
+            .btn{
+                background-color: darkgreen;
+                color: white;
+                border: none;
+                border-radius: 10px;
+                padding:15px 0px ;
+                cursor: pointer;    
+            }
+            @media screen and (max-width:625px) and (min-width:320px) {
+                .grid-mobile{
+                    grid-template-columns:50vw ;                   
+                }
+            }
+            @media screen and (max-width:320px) {
+                .grid-mobile{
+                    grid-template-columns:70vw ;                   
+                }
+                .todo-screen{ 
+                    grid-template-columns:40vw 30vw 20vw ;                   
+                    column-gap: 2px; 
+                    justify-content: space-evenly;                 
+                }
+            }
+    </style>
 </head>
 <body>
     <h1 id="main-heading">TODO List</h1>
-    <div class="grid-container">
+    <div class="grid-container grid-mobile">
         <input id="input-task" type="text" placeholder="add task here">
-        <input type="date" id="input-date">
-        <button class="btn" onclick="addTask();">add task</button>
+        <input type="date" id="input-date" >
+        <button class="btn" onclick="addTask();" >add task</button>
     </div>
     
     <div class="todo-screen grid-container"></div>
     
-    <script src="./todo.js"></script>
+    <script > 
+        
+let taskList=JSON.parse(localStorage.getItem('storedTasks2')) || [];
+
+let inputTask = document.querySelector('#input-task');
+let inputDate = document.querySelector('#input-date');
+let taskDisplay;
+displayTask();
+function addTask(){
+    if(inputTask.value!==''){
+        taskList.push({item: inputTask.value,
+                            date:   inputDate.value});
+        inputTask.value='';
+        inputDate.value='';
+        displayTask();
+    }
+}
+        
+function displayTask(){
+    taskDisplay=document.querySelector('.todo-screen');
+    taskDisplay.innerHTML='';
+    for(let i=0;i<taskList.length;i++){
+        let  {item,date} = taskList[i];
+        taskDisplay.innerHTML+=`
+                                                <span class="display-tasks">${item}</span>
+                                                <span class="display-tasks">${date}</span>
+
+                                                <button class="delete-tasks" onclick = "taskList.splice(${i},1);displayTask();">Delete</button>
+                                                `;
+    }
+    // localStorage.setItem('storedList',JSON.stringify(taskList));
+    let stri = JSON.stringify(taskList);
+    localStorage.setItem('storedTasks2',stri);
+    console.log(stri);
+
+}
+    </script>
 </body>
 </html>
